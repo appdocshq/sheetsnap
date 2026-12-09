@@ -1,39 +1,62 @@
 <!doctype html>
 <!--
-  Sheetsnap — Privacy Policy.
+  Receipt Scanner (formerly Sheetsnap) — Privacy Policy, for the build with the
+  AI second read (D285, ios/DECISIONS.md).
 
   DRAFT, AND NOT LEGAL ADVICE. Every factual claim below was written against
-  what this codebase actually does, and each one is checkable:
+  what the code does, and each one is checkable:
 
-    * the data inventory matches supabase/migrations/*.sql column for column
-    * "no name, no email" is AuthStore.configure's `requestedScopes = []`
-    * "discarded when the response returns" is supabase/functions/extract
-    * the collected types match sheetsnap/Resources/PrivacyInfo.xcprivacy, which
-      must in turn match the App Store privacy labels or the build is rejected
+    * "read on the phone first" is VisionOCRService + ReceiptTextParser; the
+      server is asked only about gaps (CaptureStore.wantsSecondRead)
+    * "what is sent" is ExtractionDTO.Request via ReceiptReaderService: page
+      one's JPEG (1400pt long edge, quality 0.65), the text the phone read,
+      and the field names wanted. POST to api.novelquill.app with X-API-Key
+    * "our server keeps nothing" is novelquill_backend/app/expensetracker:
+      no database; it logs token counts and timings only
+    * the server is hosted on Render (novelquill_backend/README.md)
+    * "the count is kept on the phone" is ScanAllowance and
+      KeychainScanCountStore: one integer in the Keychain, never sent
+    * the collected types must match ReceiptScanner/Resources/
+      PrivacyInfo.xcprivacy, which must match the App Store privacy labels.
+      As of this draft the manifest does NOT yet declare the receipt photo
+      (ios/BLOCKERS.md B29, B32). Update both before publishing.
 
-  What it is NOT is a lawyer's work, and it is not tailored to your
-  jurisdiction. Have somebody qualified read it before you publish, especially
-  the UK/EU sections if you sell there.
+  VERIFY BEFORE PUBLISHING:
+    * Section 4's Anthropic retention sentence, against Anthropic's current
+      commercial terms and the retention on your own API account.
+    * Render's region and log retention for the server.
+    * Apple guideline 5.1.2(i) expects the app to ask before sending personal
+      data to a third-party AI. The app has no such prompt yet (B32). If one
+      is added, say so in section 2.
 
-  IF YOU CHANGE THE APP, CHANGE THIS PAGE. Adding an SDK, a column that could
-  hold receipt content, or a new sub-processor changes this page, the privacy
-  manifest, and the App Store privacy labels, all on the same day.
+  DO NOT PUBLISH THIS BEFORE THE BUILD IT DESCRIBES IS THE ONE ON THE APP
+  STORE. Version 1.0 signs in and sends receipts to be read; the page that is
+  live today describes that, correctly. Publish this one the day the new build
+  is released (ios/BLOCKERS.md, B28) — and section 3 makes a promise about old
+  accounts that has to be kept by then.
+
+  It is not a lawyer's work and is not tailored to a jurisdiction. Have
+  somebody qualified read it, especially for the UK and the EU.
+
+  IF YOU CHANGE THE APP, CHANGE THIS PAGE. A new SDK, a change to the server,
+  or a new provider changes this page, the privacy manifest and the App Store
+  privacy labels, all on the same day.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Sheetsnap</title>
-<meta name="description" content="What Sheetsnap does with your receipts: they stay on your phone.">
+<title>Privacy Policy — Receipt Scanner</title>
+<meta name="description" content="What Receipt Scanner does with your receipts: kept on your phone, read there first, and read by AI only when the phone cannot.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <div class="inner">
-    <a class="brand" href="index.html">Sheetsnap<span>.</span></a>
+    <a class="brand" href="index.html">Receipt Scanner<span>.</span></a>
     <h1>Privacy Policy</h1>
-    <p class="dek">Last updated 12 September 2026</p>
+    <p class="dek">Last updated 9 December 2026</p>
     <div class="rule"></div>
     <nav class="pages">
       <a href="index.html">Home</a>
@@ -46,109 +69,114 @@
 
 <main>
 
-<p class="lede">Your receipts stay on your phone. To read one into your columns,
-its text and a smaller copy of the photo are sent to be processed and then
-thrown away. No merchant, no amount and no image is ever stored on our
-servers.</p>
+<p class="lede">Your receipts are kept on your phone, and your phone reads
+them first. Only when it cannot read part of a receipt is that receipt's photo
+sent to our server, to be read by an AI model. Our server keeps nothing.</p>
 
-<!-- No postal address here, deliberately. GDPR Article 13 wants the controller's
-     identity and *contact details*, and an email address that is actually read
-     satisfies that — so a sole trader is not obliged to publish a home address
-     to the open internet. Apple's own standard EULA carries the clause that
-     would otherwise require one, which is why terms.html does not have an
-     address either. -->
-<p>This policy explains it properly. It covers the Sheetsnap iOS app and this
-website. Sheetsnap is made by <strong>Asieuzzaman Wasir</strong>
-(&ldquo;we&rdquo;, &ldquo;us&rdquo;), who is the data controller and can be
-reached at the address in section&nbsp;9.</p>
+<p>This policy explains it properly. It covers the Receipt Scanner iOS app
+(formerly called Sheetsnap) and this website. Receipt Scanner is made by
+<strong>Asieuzzaman Wasir</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;), who
+is the data controller and can be reached at the address in
+section&nbsp;9.</p>
 
 <h2>1. What stays on your device</h2>
 
-<p>These never leave your phone, and we have no copy of them:</p>
+<p>We keep no copy of any of these. They are stored only on your phone:</p>
 
 <ul>
   <li><strong>Your receipt photographs</strong> and their thumbnails.</li>
   <li><strong>Everything read from a receipt</strong> &mdash; merchant, date,
-      amount, category, and every other column you defined.</li>
-  <li><strong>Your schemas</strong> &mdash; the column names, types and hints
-      you wrote.</li>
-  <li><strong>Your exported files</strong>, until you choose to share them
-      somewhere.</li>
+      amount, currency, category, and anything you typed or corrected.</li>
+  <li><strong>Your categories, budgets, trips and the subscriptions you
+      track.</strong></li>
+  <li><strong>Your exported files and your backups</strong>, until you choose
+      to save or share them somewhere. A backup is a file you make and keep;
+      if you save it to iCloud Drive, that is your own Apple storage, not
+      ours.</li>
 </ul>
 
 <p>They live in the app's own storage on the device, protected by iOS file
-encryption. They are not in iCloud and they are not backed up to us. If you
-delete the app, they are gone.</p>
+encryption. If you delete the app, they are gone &mdash; make a backup first
+if you want them.</p>
 
-<h2>2. What is sent, and for how long it exists</h2>
+<h2>2. What is sent</h2>
 
-<h3>Reading a receipt</h3>
+<h3>A receipt the phone cannot fully read</h3>
 
-<p>When you ask Sheetsnap to read a receipt for you, two things are sent to our
-server: <strong>the text our on-device scanner recognised</strong>, and
-<strong>a downscaled copy of the photograph</strong> (at most 1400 pixels on the
-long edge). The second is only sent when the text alone was not good enough.</p>
+<p>Every receipt is read first by the text recognition built into iOS, on the
+phone itself, and saved straight away. Most receipts end there.</p>
 
-<p>Our server passes them to our AI provider, gets the values back, returns them
-to your phone, and <strong>discards both</strong>. They are not written to our
-database, because there is no column in our database that could hold them.</p>
+<p>If the phone could not read part of a receipt &mdash; the total, the date,
+the merchant, or which category it belongs to &mdash; the app asks our server
+for a second read. It sends:</p>
 
-<h3>What we keep about that</h3>
+<ul>
+  <li><strong>The photo of that receipt</strong> (the first page, reduced in
+      size),</li>
+  <li><strong>the text the phone already read from it</strong>, and</li>
+  <li><strong>which details are missing.</strong></li>
+</ul>
 
-<p>One row per receipt read, holding <em>numbers about the work</em> and never
-the work itself. In full:</p>
+<p>Our server passes these to <strong>Anthropic</strong>'s AI model, which
+reads the photo and returns the missing details. The server sends them back to
+your phone, where they are saved with the receipt. The connection is
+encrypted (HTTPS).</p>
 
-<table>
-<tr><th>Kept</th><th>Why</th></tr>
-<tr><td>Your account ID, and a timestamp</td><td>To count your monthly allowance</td></tr>
-<tr><td>Whether it succeeded, and a short failure code such as <code>decode_failed</code></td><td>To find and fix faults. Never a message from the model, which could quote your receipt</td></tr>
-<tr><td>How long it took, in milliseconds</td><td>To keep the app fast</td></tr>
-<tr><td>How many columns you asked for, and how many came back uncertain</td><td>To tell whether the app is getting better or worse</td></tr>
-<tr><td>Which models ran, how many tokens each used, and the estimated cost</td><td>To know whether the service pays for itself</td></tr>
-<tr><td>Scan quality measurements: the scanner's mean confidence, and character and line counts</td><td>To decide which receipts need the more expensive model</td></tr>
-<tr><td>The identifier your device gave that receipt</td><td>So a retry of the same receipt is not counted twice</td></tr>
-</table>
+<p>Our server <strong>stores nothing</strong> from the request: no photo, no
+text, no amounts. It has no database for this app. It keeps only counts of how
+much work each read took, with nothing that identifies you or the receipt.
+Like any web server, it sees your device's IP address while it answers, and
+uses it only to limit how often one address can ask.</p>
 
-<p>That identifier is a random number generated on your phone. It is not
-derived from the receipt and it means nothing without your device.</p>
-
-<h3>Your account</h3>
-
-<p>Signing in creates one row holding an account ID, the opaque identifier Apple
-gives us, when it was created, and which plan you are on. <strong>There is no
-column for your name and none for your email address</strong> &mdash; Sheetsnap
-asks Apple for neither when you sign in, so we never receive them.</p>
+<p>Nothing is sent with the photo that says who you are: there is no account,
+name, email address or device identifier in the request.</p>
 
 <h3>Your subscription</h3>
 
 <p>If you buy a plan, Apple handles the payment. We never see your card, your
-billing address or your Apple ID. Our subscription provider tells us which plan
-is active so the app can lift your limits, and our server asks it directly
-rather than trusting the app.</p>
+name or your Apple Account. RevenueCat, a service that keeps track of App
+Store subscriptions, tells the app which plan is active, under an identifier
+of its own for this copy of the app.</p>
 
-<h2>3. When an account is needed, and when it is not</h2>
+<h3>The free plan's scan count is not sent</h3>
 
-<p>You are asked to sign in at exactly one moment: the first time a receipt
-would be sent to us to be read. Everything else works signed out &mdash;
-photographing receipts, on-device text recognition, typing values in, your
-columns, the library, search, filters, and all three export formats.</p>
+<p>The free plan reads a limited number of receipts. The app keeps that count
+on the phone, in the iOS Keychain, so it still holds if the app is deleted and
+installed again. It is one number, and it is not sent to us or to anyone.</p>
 
-<p>Sign in with Apple is the only way to create an account. There is no
-password, because we never have one.</p>
+<h2>3. There is no account</h2>
+
+<p>Receipt Scanner does not ask you to sign in, and there is no account to
+make. Everything except the second read works with no signal; without one, the
+phone's own reading is kept.</p>
+
+<p><strong>If you used version 1.0.</strong> The first version of the app,
+then called Sheetsnap, let you sign in with Apple and sent a receipt's text to
+our server to be read. This version has no sign-in. The accounts that version
+created &mdash; an account ID, the opaque identifier Apple gave us, and counts
+of how many receipts were read &mdash; are no longer used for anything and are
+being deleted. Until they are, they sit in the database that version used,
+hosted by Supabase. They never held a name, an email address or anything from
+a receipt. If you would like yours deleted at once, write to us at the address
+in section&nbsp;9.</p>
 
 <h2>4. Who else is involved</h2>
 
 <table>
 <tr><th>Who</th><th>What they do</th><th>What they see</th></tr>
-<tr><td>Apple</td><td>Sign in with Apple, the App Store, and subscription billing</td><td>Your Apple account and your payment details. We see none of it</td></tr>
-<tr><td>Supabase</td><td>Hosts our database and the server code that reads receipts</td><td>The account rows and usage numbers in section 2</td></tr>
-<tr><td>Anthropic</td><td>The AI models that read a receipt</td><td>The receipt text and downscaled image, for the seconds it takes to answer. Processed under commercial API terms that do not permit using it to train models</td></tr>
-<tr><td>RevenueCat</td><td>Tracks which subscription is active</td><td>Your account ID and your purchase history</td></tr>
+<tr><td>Apple</td><td>The App Store and subscription billing</td><td>Your Apple Account and your payment details. We see none of it</td></tr>
+<tr><td>RevenueCat</td><td>Tracks which subscription is active</td><td>Its own identifier for this copy of the app, and your purchase history in Receipt Scanner</td></tr>
+<tr><td>Anthropic</td><td>The AI model that reads a receipt the phone could not fully read</td><td>That receipt's photo, the text the phone read, and which details are missing</td></tr>
+<tr><td>Render</td><td>Hosts our server</td><td>The same request, passing through, and your IP address</td></tr>
 </table>
 
+<p>Anthropic processes receipts for us under its commercial terms for API
+customers: it does not use them to train its models, and keeps them only for
+a limited period before deleting them.</p>
+
 <p>That is the complete list. <strong>There is no analytics service, no crash
-reporting service, no advertising network and no data broker in this version of
-Sheetsnap.</strong> Nothing on this website tracks you either &mdash; no
+reporting service, no advertising network and no data broker in Receipt
+Scanner.</strong> Nothing on this website tracks you either &mdash; no
 cookies, no scripts, no fonts loaded from anywhere else.</p>
 
 <h2>5. What we never do</h2>
@@ -159,56 +187,57 @@ cookies, no scripts, no fonts loaded from anywhere else.</p>
   <li><strong>We do not track you across other apps or websites.</strong> The
       app does not ask for tracking permission because it has nothing to ask
       for.</li>
-  <li><strong>We do not read your receipts.</strong> Nobody working on Sheetsnap
-      can look up what you bought, because it is not stored anywhere we can
-      reach.</li>
-  <li><strong>We do not use your receipts to train AI models.</strong></li>
-  <li><strong>We do not access anything else on your phone.</strong> The camera
-      is used when you tap the camera button; the photo library is read only for
-      the images you pick. Nothing else in your library is touched.</li>
+  <li><strong>We do not keep your receipts.</strong> A receipt sent for a
+      second read passes through our server and is not stored there, so nobody
+      working on Receipt Scanner can look up what you bought.</li>
+  <li><strong>No receipt is used to train an AI model,</strong> ours or
+      anybody else's.</li>
+  <li><strong>We do not access anything else on your phone.</strong> The
+      camera is used when you scan; the photo library is read only for the
+      images you pick; Face ID is used only if you have switched the app's
+      lock on, and the answer never leaves the phone. Reminders about a
+      subscription or a return are notifications made on the phone
+      itself.</li>
 </ul>
 
 <h2>6. How long we keep things</h2>
 
 <ul>
-  <li><strong>Receipt text and images:</strong> the seconds it takes to answer.
-      Never stored.</li>
-  <li><strong>Usage counters:</strong> for the monthly period they belong to,
-      and kept afterwards as a history of what you used.</li>
-  <li><strong>Extraction records</strong> (the numbers in section 2): retained
-      while your account exists.</li>
-  <li><strong>Your account:</strong> until you delete it.</li>
+  <li><strong>A receipt sent for a second read:</strong> not kept by our
+      server once it has answered. Anthropic keeps it for a limited period
+      under its own terms, described in section 4.</li>
+  <li><strong>The scan count:</strong> on your phone only. We do not have
+      it.</li>
+  <li><strong>Purchase records:</strong> held by Apple and RevenueCat under
+      their own terms, for as long as they need them to keep a subscription
+      working.</li>
+  <li><strong>Everything else:</strong> on your phone, for as long as you keep
+      it there.</li>
 </ul>
 
 <h2>7. Deleting everything</h2>
 
-<p>In the app: <strong>Settings &rsaquo; Delete account</strong>. Two taps.</p>
+<p>In the app: <strong>More &rsaquo; Receipt library &rsaquo; Delete all
+receipts</strong> removes every receipt and photograph from the phone.
+Deleting the app removes everything it stored.</p>
 
-<p>It deletes your account row, your usage counters and your extraction records
-from our servers outright &mdash; not marked hidden, deleted &mdash; and then
-wipes every receipt, photograph and schema from the device in the same step.
-Nothing is archived and there is nothing to restore. If the server step fails
-your account is left untouched so you can try again, rather than half-deleted.</p>
-
-<p>Deleting the app without deleting the account removes everything on the
-device but leaves the account row. Sign in again on any device to delete it, or
-write to us at the address in section 9 and we will do it.</p>
+<p>Our server holds nothing about you to delete. Outside your phone there is
+only the purchase record Apple and RevenueCat keep, and whatever Anthropic
+keeps for its limited period, both described in section 4.</p>
 
 <h2>8. Your rights</h2>
 
 <p>Depending on where you live, you have the right to ask what we hold about
-you, to get a copy, to correct it, to have it deleted, to restrict or object to
-how it is used, and to complain to your data protection regulator.</p>
+you, to get a copy, to correct it, to have it deleted, to restrict or object
+to how it is used, and to complain to your data protection regulator.</p>
 
-<p>Two of those are already buttons: deletion is
-<strong>Settings &rsaquo; Delete account</strong>, and the only meaningful thing
-we hold about you is your usage, which the app shows you in
-<strong>Settings &rsaquo; Plan</strong>. For anything else, write to us.</p>
+<p>What leaves your phone is described in full in section 2. Everything about
+your spending is on your phone, where you can see, change, export and delete
+all of it yourself.</p>
 
-<p>Our legal basis for the small amount we do hold is performing the contract
-you entered into when you started using the app &mdash; the monthly allowance
-cannot be counted without counting it &mdash; and our legitimate interest in
-keeping the service working and affordable.</p>
+<p>Our legal basis for handling purchases, and for sending a receipt for a
+second read, is performing the contract you entered into by using the app:
+reading the receipts you scan is the service it provides.</p>
 
 <h2>9. Contact</h2>
 
@@ -218,15 +247,16 @@ include.</p>
 
 <h2>10. Children</h2>
 
-<p>Sheetsnap is a tool for bookkeeping and is not directed at children. We do
-not knowingly collect anything from anyone under 13, and there is nothing in the
-app that would identify a user's age.</p>
+<p>Receipt Scanner is a tool for keeping track of spending and is not directed
+at children. We do not knowingly collect anything from anyone under 13, and
+there is nothing in the app that would identify a user's age.</p>
 
 <h2>11. International transfers</h2>
 
-<p>Our servers and our providers operate in the United States and the European
-Union. Where data is transferred out of the UK or the EEA, it is done under the
-standard contractual clauses those providers offer.</p>
+<p>Our providers, including Anthropic and Render, operate in the United
+States and the European Union. Where data is transferred out of the UK or the
+EEA, it is done under the standard contractual clauses those providers
+offer.</p>
 
 <h2>12. Changes</h2>
 
@@ -236,7 +266,7 @@ and the app's release notes say so. Material changes will not be applied
 retroactively to data already collected.</p>
 
 <footer>
-  <p><a href="index.html">Sheetsnap</a> &middot;
+  <p><a href="index.html">Receipt Scanner</a> &middot;
      <a href="terms.html">Terms</a> &middot;
      <a href="support.html">Support</a></p>
   <p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's

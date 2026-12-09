@@ -19,15 +19,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Sheetsnap</title>
-<meta name="description" content="Help with Sheetsnap: common questions, and how to reach a person.">
+<title>Support — Receipt Scanner</title>
+<meta name="description" content="Help with Receipt Scanner: common questions, and how to reach a person.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <div class="inner">
-    <a class="brand" href="index.html">Sheetsnap<span>.</span></a>
+    <a class="brand" href="index.html">Receipt Scanner<span>.</span></a>
     <h1>Support</h1>
     <p class="dek">A person reads every message.</p>
     <div class="rule"></div>
@@ -45,7 +45,7 @@
 <div class="card">
   <h3>Write to us</h3>
   <p><a href="mailto:appsupport.get@gmail.com">appsupport.get@gmail.com</a></p>
-  <p class="meta">Usually answered within two working days. Sheetsnap is made by
+  <p class="meta">Usually answered within two working days. Receipt Scanner is made by
   one person, so it will be that person &mdash; but it will be a person.</p>
 </div>
 
@@ -56,109 +56,118 @@ version</strong>, <strong>what you expected to happen</strong>, and
 paragraphs.</p>
 
 <p class="lede">Please do not send us a receipt, an export or a screenshot with
-real amounts in it unless we ask. We do not store your receipts and we would
+real amounts in it unless we ask. We have no copy of your receipts and we would
 rather not receive them by email either.</p>
 
 <h2>The things worth knowing</h2>
 
-<h3>What counts against my monthly scans?</h3>
-<p>Only having a receipt read <em>for</em> you. Photographing one, reading its
-text on your own device, typing a receipt in by hand, editing, and every export
-are unlimited on every plan &mdash; including free.</p>
+<h3>What is free, and what does Pro add?</h3>
+<p>Free reads a number of receipts for you. After that you can still type
+expenses in, log mileage and use everything you have saved &mdash; charts,
+budgets, reports, backups and every export. Pro reads as many receipts as you
+care to scan.</p>
 
-<h3>A receipt failed to read. Was I charged for it?</h3>
-<p>No. If nothing usable came back, the scan is put back on your allowance,
-however many attempts it took. You still get the photo, the text we could read,
-and your columns to type into.</p>
+<h3>A receipt could not be read. Did that use a scan?</h3>
+<p>No. A picture with no text on it costs nothing. You still get the photo and
+every field to type into.</p>
 
-<h3>Why does reading a receipt need an account?</h3>
-<p>Because the monthly allowance has to belong to somebody. It is Sign in with
-Apple only, and we do not ask Apple for your name or your email &mdash; there is
-nowhere in our database to put either.</p>
+<h3>Do I need an account?</h3>
+<p>No. There is not one. Everything works with no sign-in.</p>
 
 <h3>Are my receipts uploaded?</h3>
-<p>The scanned text and a downscaled copy of the photo are sent to be read, then
-discarded. Nothing off a receipt is stored on our server &mdash; no merchant, no
-amount, no image. Your receipts live on your device. The
-<a href="privacy.html">Privacy Policy</a> lists exactly what is kept, which is
-counts and timings.</p>
+<p>Your receipts are kept on your phone, and the phone reads each one first.
+Only if it cannot read part of a receipt is that receipt's photo sent to our
+server, to be read by Anthropic's AI model. Our server keeps nothing, and no
+receipt is used to train an AI model. The
+<a href="privacy.html">Privacy Policy</a> has the details.</p>
+
+<h3>Why is an expense not in my totals?</h3>
+<p>It is missing a total, a date or a currency &mdash; an expense needs all
+three to be added up. Open it and fill in what is missing; it joins your totals
+the moment you save.</p>
+
+<h3>Why are there two totals?</h3>
+<p>Because there are two currencies, and a sum of dollars and euros is not a
+number of anything. Each currency gets its own total, and the Dashboard shows
+one at a time.</p>
+
+<h3>There is no signal. Is my receipt lost?</h3>
+<p>No. It is read on the phone straight away, with no signal at all, and saved
+with its photo. The AI second read needs a connection; without one, the
+phone's own reading is kept and you can fill in anything missing.</p>
 
 <h3>Why is a number in my export text instead of a number?</h3>
 <p>It should not be. CSV and TSV deliberately write bare numbers and
 <code>yyyy-MM-dd</code> dates with no currency symbol and no thousands
-separator, because a symbol makes the column text and it will not sum. XLSX
-carries real dates and real currency formatting instead.
-<strong>If a column will not add up, tell us which one</strong> &mdash; that is a
-bug and we want it.</p>
-
-<h3>Can I change my columns after I have captured receipts?</h3>
-<p>Yes. Editing a set of columns never reshapes receipts you have already
-captured &mdash; each one keeps the columns it was captured with, so an old
-export still looks the way it did.</p>
-
-<h3>There is no signal. Is my receipt lost?</h3>
-<p>No. It is saved with its photo and its text, and it gets its columns straight
-away so you can type into it. It is read for you automatically the next time you
-are online.</p>
+separator, because a symbol makes the column text and it will not sum. If a
+column will not add up, tell us which one.</p>
 
 <h3>Is there a free trial?</h3>
-<p>No, deliberately. The free tier <em>is</em> the trial: one set of columns and
-15 scans a month, for good, with no card and no expiry. Nothing is charged
-unless you buy a plan on the upgrade screen.</p>
+<p>No, deliberately. The free plan is the trial: it reads your first receipts
+with no card and no expiry. Nothing is charged unless you buy a plan on the
+upgrade screen.</p>
 
 <h3>How do I cancel?</h3>
-<p><strong>Settings &rsaquo; Subscription &rsaquo; Manage subscription</strong>,
-which opens your Apple Account's own subscription list. Cancelling at least a
-day before the renewal date stops the next charge. Cancellations and refunds are
-handled by Apple, not by us &mdash; refunds at
-<a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+<p><strong>More &rsaquo; Manage subscription</strong>, which opens your Apple
+Account's own subscription list. Cancelling at least a day before the renewal
+date stops the next charge. Cancelling keeps the plan until the end of the
+period you have paid for.</p>
 
 <h3>What happens to my receipts if I stop paying?</h3>
-<p>Nothing. They are on your device, they keep exporting, and you keep every set
-of columns you made &mdash; you just go back to 15 reads a month and cannot
-create new sets beyond the first.</p>
+<p>Nothing. They are on your device, and charts, budgets, reports, exports and
+backups all keep working. You can still add expenses by typing them in.</p>
 
 <h2>Other things people ask</h2>
 
 <h3>I bought a subscription and the app still says I am on free.</h3>
-<p>Open the upgrade screen and tap <strong>Restore Purchases</strong>, or
-Settings &rsaquo; Subscription &rsaquo; Restore purchases. If you bought
-Sheetsnap with a different Apple Account, sign into that one first. If it still
-does not appear, write to us with the date of purchase &mdash; not your receipt
-from Apple, just the date.</p>
+<p><strong>More &rsaquo; Restore purchases</strong>, or the same button on the
+upgrade screen. If you bought Receipt Scanner with a different Apple Account, sign
+your phone into that one first. If it still does not appear, write to us with
+the date of purchase &mdash; not your receipt from Apple, just the date.</p>
 
 <h3>How do I get my data out?</h3>
-<p>The share button at the top of the Receipts tab. CSV and XLSX write a file
-you can send anywhere; <strong>Copy as TSV</strong> puts it on the clipboard to
-paste straight into a spreadsheet. The columns are yours, in your order, and
-nothing is added.</p>
+<p>The share button at the top of the Expenses tab. CSV and Excel write a file
+you can send anywhere; TSV puts it on the clipboard to paste straight into a
+spreadsheet; PDF makes a report with the totals, a breakdown and the receipts
+behind them. The spreadsheet columns are the same every time.</p>
 
-<h3>How do I delete my account?</h3>
-<p><strong>Settings &rsaquo; Delete account</strong>. It deletes the server-side
-account outright and wipes every receipt, photograph and set of columns from the
-device in the same step. Nothing is archived and nothing can be restored
-afterwards, by you or by us &mdash; so export first if you want to keep
-anything.</p>
+<h3>How do I move to a new phone, or keep a copy?</h3>
+<p><strong>More &rsaquo; Receipt library &rsaquo; Back up library</strong>
+makes one file with every expense, receipt image, category and budget. Save it
+to iCloud Drive or Files. On the new phone, <strong>Restore from
+backup</strong> adds everything in it.</p>
 
-<h3>Can I use Sheetsnap on my iPad or Mac?</h3>
-<p>Not yet. Sheetsnap is built for iPhone, in portrait, and that is deliberate
-for version 1: a receipt is photographed with a phone.</p>
+<h3>How do I delete everything?</h3>
+<p><strong>More &rsaquo; Receipt library &rsaquo; Delete all receipts</strong>
+removes every receipt and photograph from the phone, and deleting the app
+removes the rest. Nothing can be restored afterwards, by you or by us &mdash;
+so back up first if you want to keep anything. There is no account to delete,
+because the app does not make one.</p>
+
+<h3>I used the first version and signed in. What happened to that account?</h3>
+<p>Nothing uses it any more: this version has no sign-in. Those accounts are being deleted. If you would like yours deleted
+at once, write to us.</p>
+
+<h3>Can I use Receipt Scanner on my iPad or Mac?</h3>
+<p>Not yet. Receipt Scanner is built for iPhone, in portrait: a receipt is
+photographed with a phone.</p>
 
 <h3>I lost my phone. Can you send me my receipts?</h3>
 <p>No, and this is the one that is worth understanding before it happens.
 Receipts are stored on your device and <strong>we have no copy of them</strong>,
 which is the same fact as &ldquo;we cannot read what you bought&rdquo;. There is
-nothing for us to send. Export regularly, and keep an iPhone backup.</p>
+nothing for us to send. Back up your library to iCloud Drive or Files from time
+to time, and keep an iPhone backup.</p>
 
 <h3>Something is wrong with what it read.</h3>
-<p>Correct it on the review screen &mdash; tap the field and type. If it is
-consistently wrong in the same way, tell us: which column, what it should have
-said, and what it said instead. Do not send the receipt itself. A
-plain-English <strong>hint</strong> on a column (&ldquo;one of: Materials, Fuel,
-Meals&rdquo;) is often the fix, and it applies from then on.</p>
+<p>Open the expense, tap <strong>Edit</strong> and type the right value. An
+expense the app was unsure of is marked <strong>Check</strong>, and it is
+counted in the meantime. If it is consistently wrong in the same way, tell us:
+which field, what it should have said, and what it said instead. Please do not
+send the receipt itself.</p>
 
 <footer>
-  <p><a href="index.html">Sheetsnap</a> &middot;
+  <p><a href="index.html">Receipt Scanner</a> &middot;
      <a href="privacy.html">Privacy</a> &middot;
      <a href="terms.html">Terms</a></p>
   <p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's
